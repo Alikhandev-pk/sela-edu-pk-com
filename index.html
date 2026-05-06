@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELA - The Superior English Learners Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 🚀 SUPER VERSION STORE BUTTON STYLES 🚀 -->
+    <style>
+        /* Navbar Store Button */
+        .store-nav-btn {
+            background: linear-gradient(45deg, #ffb800, #ff8c00);
+            color: #000 !important;
+            padding: 8px 18px !important;
+            border-radius: 25px;
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(255, 184, 0, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .store-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 184, 0, 0.6);
+            color: #8b0000 !important;
+        }
+
+        /* Hero Section Store Button */
+        .btn-store-hero {
+            background-color: #ffb800;
+            color: #8b0000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: 2px solid #ffb800;
+            margin-top: 15px;
+        }
+
+        .btn-store-hero:hover {
+            background-color: transparent;
+            color: #ffb800;
+        }
+
+        /* 🔴 Floating Glowing Store Button (Always Visible) 🔴 */
+        .floating-store-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #8b0000, #ff0000);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.6);
+            cursor: pointer;
+            z-index: 1000;
+            text-decoration: none;
+            animation: pulse-glow 2s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-store-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Tooltip for Floating Button */
+        .floating-store-btn::before {
+            content: "Visit Store!";
+            position: absolute;
+            right: 85px;
+            background: #333;
+            color: #ffb800;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .floating-store-btn:hover::before {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 0, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+            }
+        }
+
+
+        /* =========================================
+   🌟 MODERN TOAST NOTIFICATION (POPUP)
+========================================= */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast-message {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #2ecc71;
+            /* Green success color */
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            animation: slideInRight 0.3s ease-out forwards, fadeOut 0.3s ease-out 2.7s forwards;
+            min-width: 280px;
+        }
+
+        .toast-message i {
+            color: #2ecc71;
+            font-size: 1.4rem;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Mobile Devices Ke Liye Adjustment */
+        @media (max-width: 768px) {
+            #toast-container {
+                top: 80px;
+                /* Mobile par thora neechay taake navbar hide na ho */
+                right: 50%;
+                transform: translateX(50%);
+                width: 90%;
+            }
+
+            .toast-message {
+                min-width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/logo.png" alt="SELA Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="full-name">The Superior English Learners Academy</span>
+                <span class="short-name">SELA</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="#upcoming">Upcoming</a></li>
+            <li><a href="#contact" class="highlight-link">Contact Us</a></li>
+            <!-- 🔥 NEW: Navbar Store Button -->
+            <li>
+                <a href="store.html" class="store-nav-btn">
+                    <i class="fas fa-store"></i> SELA Store
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Home/Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Speak Smart, Be Superior</h1>
+            <p>Empowering students with world-class English language skills. Step into excellence and build your
+                confidence today.</p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn">Explore Courses</a>
+                <a href="#contact" class="btn btn-outline-light">Join Now</a>
+            </div>
+            <!-- 🔥 NEW: Hero Section Store CTA -->
+            <div>
+                <a href="store.html" class="btn-store-hero">
+                    <i class="fas fa-shopping-bag"></i> Buy Books & Uniforms
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About SELA</h2>
+                <div class="divider"></div>
+            </div>
+            <p class="about-text">At <strong>The Superior English Learners Academy</strong>, we are committed to
+                transforming your communication skills. Under the expert guidance of industry professionals like
+                <strong>Sir Shayan Ali Khan</strong>, we focus on advanced concepts, hands-on practice, and real-world
+                projects to build your fluency.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose SELA?</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Faculty</h3>
+                    <p>Learn from highly qualified and experienced instructors dedicated to your success.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-comments"></i>
+                    <h3>Interactive Sessions</h3>
+                    <p>Engaging classroom environments that encourage active participation and speaking.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-laptop-house"></i>
+                    <h3>Flexible Learning</h3>
+                    <p>Offering both on-campus and exclusive online classes to fit your schedule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premier Courses</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="courses-grid">
+
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h3>Spoken English</h3>
+                    <p>Master the art of fluent and confident English speaking for daily life and professional
+                        environments.</p>
+                    <!-- Naya Button Jo course-details.html par le jayega -->
+                    <a href="course-details.html" class="btn"
+                        style="margin-top: 20px; padding: 10px 20px; font-size: 0.9rem; width: 100%;">View Details &
+                        Enroll</a>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>IELTS Preparation</h3>
+                    <p>Intensive training to achieve your desired band score with targeted mock tests and strategies.
+                    </p>
+                    <a href="course-details.html" class="btn"
+                        style="margin-top: 20px; padding: 10px 20px; font-size: 0.9rem; width: 100%;">View Details &
+                        Enroll</a>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-spell-check"></i></div>
+                    <h3>Grammar Foundation</h3>
+                    <p>Build a rock-solid foundation in English grammar, vocabulary, and sentence structuring.</p>
+                    <a href="course-details.html" class="btn"
+                        style="margin-top: 20px; padding: 10px 20px; font-size: 0.9rem; width: 100%;">View Details &
+                        Enroll</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Programs Section -->
+    <section id="upcoming" class="programs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming Programs</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="card premium-card">
+                <div class="card-header">
+                    <h3>Advance ONE</h3>
+                    <span class="badge">Registration Open</span>
+                </div>
+                <div class="card-content">
+                    <p class="instructor"><i class="fas fa-user-tie"></i> Instructor: <strong>Sir Shayan Ali
+                            Khan</strong></p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> Starting From: <strong>5th May 2026</strong></p>
+                    <p class="time"><i class="far fa-clock"></i> Timing: <strong>03:30 PM to 04:30 PM</strong></p>
+
+                    <ul class="card-features">
+                        <li><i class="fas fa-check-circle"></i> Advanced Concepts</li>
+                        <li><i class="fas fa-check-circle"></i> Hands-on Practice</li>
+                        <li><i class="fas fa-check-circle"></i> Real-World Projects</li>
+                        <li><i class="fas fa-check-circle"></i> Expert Guidance</li>
+                    </ul>
+                    <div class="text-center mt-30">
+                        <a href="#contact" class="btn">Secure Your Seat</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Classes Banner -->
+    <section id="online-classes" class="online-banner">
+        <div class="container">
+            <h2><i class="fas fa-globe"></i> We Are Now Online!</h2>
+            <p>Get the same superior learning experience from the comfort of your home. High-quality virtual classrooms
+                designed for optimal learning.</p>
+            <a href="#contact" class="btn btn-light">Join Online Session</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Student Success Stories</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimo-grid">
+                <div class="testimo-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Joining SELA was the best decision. Sir Shayan's teaching method completely changed my
+                        confidence level. Highly recommended!"</p>
+                    <h4>- Ali R.</h4>
+                </div>
+                <div class="testimo-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The Advance ONE course is exceptional. The focus on real-world speaking practice helped me crack
+                        my university interview."</p>
+                    <h4>- Fatima S.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+     ULTRA PREMIUM MASTER FOOTER - SUPERIOR ACADEMY (SELA)
+     ========================================================= -->
+    <style>
+        /* ================= FOOTER BASE ================= */
+        .master-footer {
+            background-color: #121212;
+            /* Deep premium black */
+            color: #a0aabf;
+            padding: 80px 0 20px;
+            margin-top: 60px;
+            font-family: 'Poppins', sans-serif;
+            border-top: 4px solid #7A1616;
+            /* Maroon accent border at top */
+        }
+
+        .master-footer .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* ================= GRID LAYOUT ================= */
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* ================= WIDGET TITLES ================= */
+        .footer-widget h3 {
+            color: #F8B500;
+            /* Academy Yellow */
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #7A1616;
+            /* Maroon underline */
+            border-radius: 5px;
+        }
+
+        /* ================= ABOUT & LOGO SECTION ================= */
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        /* Logo Image Style (Fix for the white box) */
+        .footer-logo-img {
+            max-height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Fallback Icon if Image is missing */
+        .footer-brand i {
+            font-size: 2.2rem;
+            color: #7A1616;
+        }
+
+        .footer-brand span {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .footer-about-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #a0aabf;
+        }
+
+        /* ================= SOCIAL ICONS ================= */
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-socials a:hover {
+            background-color: #F8B500;
+            color: #121212;
+            transform: translateY(-5px);
+            border-color: #F8B500;
+            box-shadow: 0 5px 15px rgba(248, 181, 0, 0.3);
+        }
+
+        /* ================= LINKS SECTION ================= */
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #a0aabf;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-links a::before {
+            content: '\f105';
+            /* FontAwesome right angle */
+            font-family: 'Font Awesome 5 Free', 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 8px;
+            color: #7A1616;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .footer-links a:hover {
+            color: #F8B500;
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ================= CONTACT SECTION ================= */
+        .footer-contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-contact-info i {
+            color: #F8B500;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        /* ================= BOTTOM BAR ================= */
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .footer-credit {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .dev-name {
+            color: #F8B500;
+            font-weight: 600;
+        }
+
+        .agency-name {
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* ================= SUPER MOBILE RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .footer-main-grid {
+                grid-template-columns: 1fr 1fr;
+                /* 2 columns for tablets */
+                row-gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .master-footer {
+                padding: 60px 0 20px;
+            }
+
+            .footer-main-grid {
+                grid-template-columns: 1fr;
+                /* 1 column for mobile */
+                text-align: center;
+                row-gap: 40px;
+            }
+
+            .footer-widget h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-brand {
+                justify-content: center;
+            }
+
+            .footer-socials {
+                justify-content: center;
+            }
+
+            .footer-contact-info li {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .footer-contact-info i {
+                margin-top: 0;
+                font-size: 1.5rem;
+            }
+
+            .footer-links a:hover {
+                transform: translateY(-3px);
+                /* Vertical lift instead of horizontal move on mobile */
+            }
+
+            .footer-links a::before {
+                display: none;
+                /* Hide arrows on mobile for clean look */
+            }
+        }
+    </style>
+
+    <footer class="master-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+
+                <!-- 1. Brand & About -->
+                <div class="footer-widget">
+                    <!-- LOGO AREA: Replace src with your actual logo path. If logo fails, the text "SELA" will still look premium -->
+                    <a href="index.html" class="footer-brand">
+                        <!-- <img src="logo.png" alt="SELA Logo" class="footer-logo-img"> -->
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SELA</span>
+                    </a>
+
+                    <p class="footer-about-text">
+                        The Superior English Learners Academy is your gateway to fluent communication and professional
+                        growth through expert-led coaching.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/share/1EMCMXV2Qd/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/p/DWvqgo3jA4A/?igsh=MWlsZDg2ZHNpOXFvZQ==" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@the.sela7?_r=1&_t=ZP-968cOEnILjb" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://youtube.com/@the.sela7?si=ZFDea6LoRS3WrPsi" target="_blank"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div class="footer-widget">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#courses">Our Courses</a></li>
+                        <li><a href="#upcoming">Upcoming Batches</a></li>
+                        <li><a href="store.html">Academy Store</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Our Programs -->
+                <div class="footer-widget">
+                    <h3>Our Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses">Spoken English</a></li>
+                        <li><a href="#courses">IELTS Preparation</a></li>
+                        <li><a href="#courses">DIT / CIT</a></li>
+                        <li><a href="#courses">Graphic Design</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Contact Us -->
+                <div class="footer-widget">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>SELA Campus, RingRoad Dircolony near shaheed aby masjd peshawar.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>0305-9000816</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@sela.edu.pk</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Credit -->
+            <div class="footer-bottom-bar">
+                <div class="footer-copy">
+                    &copy; 2026 The Superior English Learners Academy (SELA). All Rights Reserved.
+                </div>
+                <div class="footer-credit">
+                    Designed & Developed with <i class="fas fa-heart" style="color: #e74c3c;"></i> by<br>
+                    <span class="dev-name">Ali Khan Dev</span> | <span class="agency-name">MOVONIX SOLUTIONS</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- 
+    🔥 SUPER FIX: Floating Store Button Properly Linking to store.html 🔥 -->
+    <!-- <a href="store.html" class="floating-store-btn" title="Visit SELA Store">
+        <i class="fas fa-shopping-cart"></i>
+    </a> -->
+
+    <!-- 🔥 NEW: Super Version Floating Store Button 🔥 -->
+    <a href="./store.html" class="floating-store-btn">
+        <i class="fas fa-shopping-cart"></i>
+    </a>
+
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Jab hamburger par click ho toh 'active' class toggle karo
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Jab user kisi link par click kare toh menu wapas band ho jaye
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+</body>
+
+</html>

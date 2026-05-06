@@ -1,0 +1,748 @@
+/* =======================================================
+   🌟 GOOGLE FONTS & VARIABLES (COLORS) 🌟
+   Ye section font style aur website ke main colors define karta hai
+======================================================= */
+/* Poppins font ko Google se import kar rahe hain */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Main colors jo poori website mein use honge */
+    --primary-color: #7A1616; /* Dark Red / Maroon (SELA Theme) */
+    --primary-dark: #5A0F0F;  /* Hover ke liye thoda dark red */
+    --secondary-color: #F8B500; /* Yellow / Gold Button color */
+    --secondary-hover: #E5A600; /* Hover par yellow thoda dark hoga */
+    --text-dark: #2A2A2A; /* Heading aur main text ka color */
+    --text-light: #555555; /* Paragraph text ka color */
+    --bg-light: #F4F6F9; /* Halka grey background */
+    --bg-white: #ffffff; /* Safaid background */
+    --transition: all 0.3s ease; /* Smooth hover animation ke liye */
+}
+
+/* =======================================================
+   🌟 GLOBAL RESET 🌟
+   Website ka default margin/padding zero karne ke liye
+======================================================= */
+* {
+    margin: 0; /* Default margin khatam */
+    padding: 0; /* Default padding khatam */
+    box-sizing: border-box; /* Width/height mein padding include karne ke liye */
+    font-family: 'Poppins', sans-serif; /* Poori site par Poppins font lagane ke liye */
+    scroll-behavior: smooth; /* Jab link par click karein toh smooth scroll ho */
+}
+
+/* Body ka default background aur text color set karna */
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6; /* Line spacing */
+}
+
+/* Content ko center mein rakhne aur max width dene ke liye */
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /* Center align */
+    padding: 0 20px; /* Mobile par thori side space */
+}
+
+/* Text ko center aur top se margin dene ki classes */
+.text-center { text-align: center; }
+.mt-30 { margin-top: 30px; }
+
+
+/* =======================================================
+   🌟 SECTIONS & HEADERS 🌟
+   Har section ki padding aur main headings ka design
+======================================================= */
+/* Har section ko upar neechay se space dena */
+section {
+    padding: 100px 0;
+}
+
+/* Section ki heading ko center karna */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Section ki main heading (h2) ka design */
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Heading ke neechay jo choti yellow line hai (Divider) */
+.divider {
+    height: 4px;
+    width: 80px;
+    background-color: var(--secondary-color);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+
+/* =======================================================
+   🌟 NAVBAR (TOP MENU) - GLASSMORPHISM EFFECT 🌟
+======================================================= */
+/* Navbar ki main setting (Fixed top aur blur effect) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Sheeshe (Glass) jaisa effect */
+    padding: 15px 5%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Halke shadow ke liye */
+    position: fixed; /* Scroll karne par upar hi rahe */
+    width: 100%;
+    top: 0;
+    z-index: 1000; /* Sab elements se upar show ho */
+    transition: var(--transition);
+}
+
+/* Logo ka container */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo image ka design */
+.logo-img {
+    width: 55px; 
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border: 2px solid var(--primary-color);
+}
+
+/* Logo text ka design */
+.logo-text {
+    color: var(--primary-color);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.full-name { display: block; font-size: 1.15rem; text-transform: uppercase; }
+.short-name { display: none; font-size: 1.8rem; } /* Mobile ke liye short name */
+
+/* Navbar links (Home, About, etc.) ko line mein lana */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+/* Navbar links ke text ka design */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+/* Hover karne par link red ho jaye */
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* "Contact Us" button navbar mein */
+.highlight-link {
+    background-color: var(--secondary-color);
+    color: var(--primary-color) !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(248, 181, 0, 0.3);
+}
+
+.highlight-link:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-2px); /* Hover par thora upar uthe */
+}
+
+/* Hamburger (Mobile menu icon) by default hide rahega */
+.hamburger { display: none; font-size: 28px; color: var(--primary-color); cursor: pointer; }
+
+
+/* =======================================================
+   🛒 SUPER VERSION: STORE BUTTONS STYLING 🛒
+======================================================= */
+
+/* 1. Navbar mein Store button (Glowing effect) */
+.store-nav-btn {
+    background: linear-gradient(45deg, #ffb800, #ff8c00); /* Yellow to Orange gradient */
+    color: #000 !important;
+    padding: 8px 18px !important;
+    border-radius: 25px;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(255, 184, 0, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Icon aur text ke darmian gap */
+}
+.store-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 184, 0, 0.6); /* Glow barh jaye */
+    color: #8b0000 !important; /* Text red ho jaye */
+}
+
+/* 2. Hero Section mein Store CTA Button */
+.btn-store-hero {
+    background-color: #ffb800;
+    color: #8b0000;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    border: 2px solid #ffb800;
+    margin-top: 15px;
+}
+.btn-store-hero:hover {
+    background-color: transparent; /* Hover par transparent (Outline button) */
+    color: #ffb800;
+}
+
+/* 3. Floating Action Button (FAB) - Bottom Right Cart Icon */
+.floating-store-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #8b0000, #ff0000); /* Dark red to light red */
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* Gol (Circle) shape */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.6);
+    cursor: pointer;
+    z-index: 1000; /* Sabse upar dikhe */
+    text-decoration: none;
+    animation: pulse-glow 2s infinite; /* Dhadakne wala (Pulse) animation */
+    transition: transform 0.3s ease;
+}
+.floating-store-btn:hover {
+    transform: scale(1.1) rotate(5deg); /* Hover par bada aur thoda terha ho */
+}
+
+/* Floating button ka Tooltip (Visit Store text) */
+.floating-store-btn::before {
+    content: "Visit Store!";
+    position: absolute;
+    right: 85px;
+    background: #333;
+    color: #ffb800;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+.floating-store-btn:hover::before {
+    opacity: 1; /* Hover par text show ho jaye */
+    visibility: visible;
+}
+
+/* Pulse animation ke keyframes (Glow karke wapas aana) */
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(255, 0, 0, 0); } /* Glow phel raha hai */
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+
+/* =======================================================
+   🌟 HERO SECTION (MAIN BANNER) 🌟
+======================================================= */
+/* Main background image aur height setup */
+.hero {
+    height: 100vh;
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--bg-white);
+    padding-top: 80px;
+}
+
+/* Image ke upar dark red gradient overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(122, 22, 22, 0.92) 0%, rgba(42, 42, 42, 0.85) 100%);
+}
+
+/* Text aur content z-index ke zariye overlay se upar */
+.hero-content { position: relative; z-index: 1; padding: 0 20px; width: 100%; }
+
+/* Hero ki main h1 heading */
+.hero-content h1 {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+/* Hero ka paragraph (description) */
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto; margin-right: auto;
+}
+
+/* Hero ke dono buttons ko line mein lane ke liye */
+.hero-buttons { display: flex; gap: 20px; justify-content: center; }
+
+
+/* =======================================================
+   🌟 GENERAL BUTTONS DESIGN 🌟
+======================================================= */
+/* Main yellow button ka standard design */
+.btn {
+    padding: 15px 35px;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+    border: none;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(248, 181, 0, 0.3);
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(248, 181, 0, 0.5);
+}
+
+/* Transparent outline button (Join Now button) */
+.btn-outline-light {
+    background-color: transparent;
+    color: var(--bg-white);
+    border: 2px solid var(--bg-white);
+    box-shadow: none;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--bg-white);
+    color: var(--primary-color);
+}
+
+/* White color ka button */
+.btn-light {
+    background-color: var(--bg-white);
+    color: var(--primary-color);
+}
+
+
+/* =======================================================
+   🌟 ABOUT SECTION 🌟
+======================================================= */
+.about { background-color: var(--bg-white); }
+.about-text {
+    text-align: center;
+    font-size: 1.25rem;
+    line-height: 2;
+    color: var(--text-light);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* =======================================================
+   🌟 FEATURES (WHY CHOOSE US) SECTION 🌟
+======================================================= */
+.features-section { background-color: var(--bg-light); }
+
+/* Features ko grid/line mein banana (Responsive) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Single feature card ka design */
+.feature-box {
+    background: var(--bg-white);
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border-bottom: 4px solid transparent;
+}
+
+/* Hover par card thora upar jaye aur neechay red border aaye */
+.feature-box:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid var(--primary-color);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.feature-box i { font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px; }
+.feature-box h3 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 15px; }
+
+
+/* =======================================================
+   🌟 COURSES SECTION 🌟
+======================================================= */
+.courses-section { background-color: var(--bg-white); }
+
+/* Courses ko grid mein set karna */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* Course ke single box ka design */
+.course-card {
+    background: var(--bg-light);
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Hover par course card red ho jaye */
+.course-card:hover {
+    background: var(--primary-color);
+    color: var(--bg-white);
+    transform: translateY(-10px);
+}
+
+/* Course ke upper wale gol (circle) icon ka design */
+.course-icon {
+    width: 80px; height: 80px;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 25px;
+    transition: var(--transition);
+}
+
+.course-card h3 { font-size: 1.6rem; margin-bottom: 15px; color: inherit; }
+.course-card:hover h3, .course-card:hover p { color: var(--bg-white); }
+.course-card p { color: var(--text-light); }
+
+
+/* =======================================================
+   🌟 UPCOMING PROGRAMS (PREMIUM CARD) 🌟
+======================================================= */
+.programs { background-color: var(--bg-light); }
+
+/* Main bade card ka design */
+.premium-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    max-width: 650px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-top: 6px solid var(--secondary-color);
+}
+
+/* Card ka upper red hissa */
+.card-header {
+    background-color: var(--primary-color);
+    padding: 30px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.card-header h3 { color: var(--bg-white); font-size: 2.2rem; }
+
+/* "Registration Open" wala badge */
+.badge {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+/* Card ke andar ka text */
+.card-content { padding: 40px; }
+.card-content p { font-size: 1.2rem; margin-bottom: 15px; color: var(--text-dark); }
+.card-content i { color: var(--primary-color); width: 35px; font-size: 1.3rem; }
+
+/* Card ke check mark features */
+.card-features {
+    list-style: none; margin: 30px 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.card-features li {
+    font-size: 1.05rem; color: var(--text-dark); font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+}
+.card-features li i { color: var(--secondary-color); width: auto; }
+
+
+/* =======================================================
+   🌟 ONLINE CLASSES BANNER 🌟
+======================================================= */
+/* Red color ki patta patti banner */
+.online-banner {
+    background: var(--primary-color);
+    color: var(--bg-white);
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.online-banner h2 { color: var(--secondary-color); font-size: 2.8rem; margin-bottom: 20px; }
+.online-banner p { font-size: 1.3rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+
+
+/* =======================================================
+   🌟 TESTIMONIALS (STUDENT REVIEWS) 🌟
+======================================================= */
+.testimonials-section { background-color: var(--bg-white); }
+
+.testimo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Review card ka design */
+.testimo-card {
+    background: var(--bg-light);
+    padding: 40px;
+    border-radius: 12px;
+    border-left: 5px solid var(--secondary-color); /* Left side par yellow border */
+}
+
+/* 5 stars color */
+.stars { color: var(--secondary-color); margin-bottom: 20px; font-size: 1.2rem; }
+.testimo-card p { font-size: 1.1rem; font-style: italic; color: var(--text-light); margin-bottom: 20px; }
+.testimo-card h4 { color: var(--primary-color); font-size: 1.2rem; }
+
+
+/* =======================================================
+   🌟 FOOTER (BOTTOM BAR) 🌟
+======================================================= */
+footer { background: #111111; color: var(--bg-white); padding: 80px 0 20px; }
+
+/* Footer ko 3 hisso mein divide karna (About, Links, Contact) */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-logo { width: 80px; border-radius: 10px; margin-bottom: 20px; }
+.footer-about p { color: #aaaaaa; font-size: 1.05rem; }
+
+.footer-links h3, .footer-contact h3 {
+    color: var(--secondary-color); font-size: 1.5rem; margin-bottom: 25px;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 15px; }
+.footer-links a { color: #aaaaaa; text-decoration: none; transition: var(--transition); }
+.footer-links a:hover { color: var(--secondary-color); padding-left: 5px; }
+
+.footer-contact p { color: #aaaaaa; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+.footer-contact i { color: var(--secondary-color); font-size: 1.2rem; }
+.highlight-text { color: var(--secondary-color); font-weight: 700; font-size: 1.2rem; }
+
+/* Copyright aur Movonix Solutions developer credit bar */
+.footer-bottom {
+    text-align: center; border-top: 1px solid #333; padding-top: 30px; color: #777; font-size: 0.95rem;
+}
+
+
+/* =======================================================
+   📱 MOBILE RESPONSIVE UI FIXES (SUPER OPTIMIZED) 📱
+   Ye code sirf mobile aur tablets par apply hoga
+======================================================= */
+
+/* Medium Screens (Tablets / Laptops) */
+@media (max-width: 991px) {
+    .hero-content h1 { font-size: 3.5rem; } /* Text thoda chota */
+    .footer-grid { grid-template-columns: 1fr 1fr; } /* Footer 2 lines mein */
+}
+
+/* Small Screens (Mobiles - Under 768px width) */
+@media (max-width: 768px) {
+    
+    /* Navbar Mobile Fix */
+    .navbar { padding: 12px 20px; }
+    
+    /* 🔴 MOBILE SLIDE MENU FIX 🔴 */
+    .nav-links {
+        position: fixed;
+        top: 70px; /* Navbar ke bilkul neechay se start */
+        right: -100%; /* Default mein screen se bahar (Hide) rahega */
+        background: rgba(255, 255, 255, 0.98); /* White background */
+        width: 100%; /* Poori screen ki width */
+        height: 100vh;
+        flex-direction: column; /* Links ko upar neechay karna */
+        justify-content: flex-start;
+        padding-top: 40px;
+        transition: right 0.4s ease-in-out; /* Slide hone ki animation */
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+
+    /* JavaScript jab .active class lagayega toh menu screen par aayega */
+    .nav-links.active {
+        right: 0; /* Screen ke bilkul left par aa jaye */
+    }
+
+    .nav-links li { margin: 20px 0; }
+    .hamburger { display: block; } /* Mobile par hamburger icon show ho */
+    
+    /* Mobile Logo Fix */
+    .logo-img { width: 45px; }
+    .full-name { display: none; } /* Lamba naam hide */
+    .short-name { display: block; font-size: 1.5rem; } /* Chota SELA naam show */
+    
+    /* Hero Section Mobile Fix */
+    .hero { padding-top: 60px; }
+    .hero-content h1 { font-size: 2.2rem; margin-bottom: 15px; line-height: 1.3; }
+    .hero-content p { font-size: 1.05rem; padding: 0; margin-bottom: 30px; }
+    
+    /* Buttons Fix - Mobile par buttons ko full width (100%) banana */
+    .hero-buttons { flex-direction: column; gap: 15px; width: 100%; padding: 0 10px; }
+    .hero-buttons .btn { width: 100%; display: block; }
+    .mt-30 .btn { width: 100%; display: block; } 
+    
+    /* Store buttons chote karna mobile par */
+    .floating-store-btn { width: 60px; height: 60px; font-size: 24px; bottom: 20px; right: 20px; }
+    
+    /* Sections Text & Padding Fix */
+    section { padding: 60px 0; }
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 { font-size: 2rem; }
+    .about-text { font-size: 1.05rem; padding: 0 10px; text-align: justify; text-align-last: center; }
+
+    /* Cards Padding Fix */
+    .feature-box, .course-card, .testimo-card { padding: 30px 20px; }
+    
+    /* Premium Card (Upcoming) Fix */
+    .card-header { flex-direction: column; gap: 15px; text-align: center; padding: 25px 20px; }
+    .card-header h3 { font-size: 1.8rem; }
+    .card-content { padding: 25px 20px; }
+    .card-features { grid-template-columns: 1fr; gap: 15px; margin: 20px 0; }
+    .card-content p { font-size: 1rem; }
+    
+    /* Online Banner Mobile Fix */
+    .online-banner { padding: 60px 20px; }
+    .online-banner h2 { font-size: 2rem; }
+    .online-banner p { font-size: 1.05rem; margin-bottom: 30px; }
+
+    /* Footer Mobile Fix - Sab kuch center align karna */
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; margin-bottom: 40px; }
+    .footer-logo { margin: 0 auto 20px; display: block; }
+    .footer-contact p { justify-content: center; font-size: 1rem; }
+    footer { padding: 60px 0 20px; }
+}
+
+
+
+
+
+
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.course-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 30px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.course-card h3 {
+    color: #801833; /* Maroon Theme */
+    margin-bottom: 15px;
+}
+
+.enroll-btn {
+    background: transparent;
+    border: 1px solid #333;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.enroll-btn:hover {
+    background: #f8f8f8;
+}
+
+/* Inquiry Form Styling */
+.inquiry-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.form-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.submit-btn {
+    background: #801833;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+
+
+
+

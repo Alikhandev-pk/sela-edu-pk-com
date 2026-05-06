@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superior Academy | Premium Courses & Admissions</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        /* =========================================================
+           1. CORE BRANDING
+           ========================================================= */
+        :root {
+            --maroon: #8a1538;
+            --maroon-dark: #6a0f29;
+            --gold: #ffb81c;
+            --bg-soft: #fcfaf8;
+            --white: #ffffff;
+            --text-main: #2d2d2d;
+            --text-muted: #666666;
+            --border-soft: #eeeeee;
+            --premium-shadow: 0 20px 40px rgba(138, 21, 56, 0.1);
+            --fast-ease: all 0.3s ease;
+            --slow-ease: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           2. NAVIGATION 
+           ========================================================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--maroon);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Mobile Back Button - Hidden on Desktop */
+        .mobile-back-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #fff5f7;
+            color: var(--maroon);
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--fast-ease);
+        }
+
+        .mobile-back-btn:hover {
+            background: var(--maroon);
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--fast-ease);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--maroon);
+        }
+
+        /* =========================================================
+           3. HERO & TIMINGS
+           ========================================================= */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+            background: linear-gradient(180deg, #fff 0%, var(--bg-soft) 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            color: var(--maroon);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .timing-grid {
+            background: #fff8f2;
+            border: 1px solid #ffe8d1;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .timing-card h4 {
+            color: var(--maroon);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .timing-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           4. DYNAMIC COURSE CARDS
+           ========================================================= */
+        .section-label {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        #master-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .course-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 25px;
+            border: 1px solid var(--border-soft);
+            border-top: 8px solid var(--maroon);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            transition: var(--slow-ease);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .card-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--premium-shadow);
+        }
+
+        .admin-badge {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .course-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            color: var(--maroon);
+        }
+
+        .course-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .meta-box {
+            background: #fff5f7;
+            color: var(--maroon);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid var(--border-soft);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--fast-ease);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-card:hover .enroll-btn {
+            background: var(--maroon);
+            color: #fff;
+            border-color: var(--maroon);
+        }
+
+        /* =========================================================
+           5. ADMISSION FORM 
+           ========================================================= */
+        .admission-wrap {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 50px;
+            padding: 80px 0;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .form-container {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--premium-shadow);
+        }
+
+        .form-container h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: var(--maroon);
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f8f8f8;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: var(--fast-ease);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--maroon);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(138, 21, 56, 0.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--maroon);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--slow-ease);
+            box-shadow: 0 10px 20px rgba(138, 21, 56, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(138, 21, 56, 0.4);
+        }
+
+        #status-box {
+            display: none;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Sidebar */
+        .widget {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            border-left: 8px solid var(--gold);
+        }
+
+        .widget h4 {
+            color: var(--maroon);
+            margin-bottom: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           6. FOOTER
+           ========================================================= */
+        .footer-main {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h5::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 35px;
+            height: 3px;
+            background: var(--maroon);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #aaa;
+            transition: var(--fast-ease);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-item i {
+            color: var(--maroon);
+            font-size: 1.1rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* =========================================================
+           7. MOBILE RESPONSIVENESS FIXES (FULL UI FIX)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .admission-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* Navbar Fixes */
+            .navbar {
+                padding: 15px 5%;
+                justify-content: flex-start;
+                gap: 15px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-back-btn {
+                display: flex;
+            }
+
+            /* Show Back Button on Mobile */
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .logo i {
+                font-size: 1.2rem;
+            }
+
+            /* Hero Fixes */
+            .hero {
+                padding: 60px 15px 40px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            /* Container Spacing */
+            .container {
+                padding: 0 20px;
+            }
+
+            /* Grid Layouts Fixes */
+            .timing-grid {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 25px;
+                margin-bottom: 50px;
+            }
+
+            #master-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .course-card {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .course-card h3 {
+                font-size: 1.3rem;
+            }
+
+            /* Section Headers */
+            .section-label {
+                font-size: 1.6rem;
+                text-align: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            /* Form Fixes */
+            .form-container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .form-container h2 {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+
+            .admission-wrap {
+                gap: 40px;
+                padding: 50px 0;
+            }
+
+            /* Footer Fixes */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-main {
+                padding: 60px 0 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand-group">
+            <a href="index.html" class="mobile-back-btn"><i class="fas fa-arrow-left"></i></a>
+            <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> Superior Academy</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html" class="active">Courses</a></li>
+            <li><a href="#admission">Admissions</a></li>
+            <li><a href="store.html">Store</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Our Premium Programs</h1>
+            <p>Explore our wide range of professional courses designed by industry experts. Find the perfect course to
+                elevate your career today.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="timing-grid animate__animated animate__fadeInUp">
+            <div class="timing-card">
+                <h4><i class="far fa-calendar-check"></i> Class Timings</h4>
+                <p>Monday to Saturday</p>
+                <p><strong>02:00 PM - 09:00 PM</strong></p>
+            </div>
+            <div class="timing-card">
+                <h4><i class="far fa-clock"></i> Session Slots</h4>
+                <p>Afternoon: 2:00 PM - 5:00 PM</p>
+                <p>Evening: 6:00 PM - 9:00 PM</p>
+            </div>
+            <div class="timing-card">
+                <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                <p>Kohat Road near Walid Masjid, Peshawar.</p>
+            </div>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-layer-group"></i> Available Programs</h2>
+
+        <div id="master-grid">
+            <p style="text-align: center; width: 100%; color: var(--maroon);">
+                <i class="fas fa-spinner fa-spin fa-2x"></i><br><br>Loading Courses...
+            </p>
+        </div>
+
+        <section class="admission-wrap" id="admission">
+            <div class="form-container">
+                <div id="status-box"></div>
+                <h2>Admission Inquiry</h2>
+                <p style="margin-bottom: 30px; color: #666; text-align: center;">Ready to join? Fill out the details
+                    below.</p>
+
+                <form id="ajax-form" action="https://formspree.io/f/mrejkgja" method="POST">
+                    <div class="field-group">
+                        <label>Student Name *</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" class="form-control" placeholder="+92 300 0000000" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Select Course *</label>
+                        <select name="course" id="course-select" class="form-control" required>
+                            <option value="" disabled selected>Loading programs...</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn" id="btn-submit">
+                        Submit Application <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="sidebar">
+                <div class="widget">
+                    <h4><i class="fas fa-bullhorn"></i> New Admissions</h4>
+                    <p>New batches for Spoken English and IT start every 1st and 15th of the month. Book your seat now!
+                    </p>
+                </div>
+                <div class="widget">
+                    <h4><i class="fab fa-whatsapp"></i> Instant Help</h4>
+                    <p>Hamari team se WhatsApp par rabta karein:</p>
+                    <p style="font-weight: 800; font-size: 1.2rem; margin-top: 10px; color: var(--maroon);">+92 305
+                        9000816</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+     ULTRA PREMIUM MASTER FOOTER - SUPERIOR ACADEMY (SELA)
+     ========================================================= -->
+    <style>
+        /* ================= FOOTER BASE ================= */
+        .master-footer {
+            background-color: #121212;
+            /* Deep premium black */
+            color: #a0aabf;
+            padding: 80px 0 20px;
+            margin-top: 60px;
+            font-family: 'Poppins', sans-serif;
+            border-top: 4px solid #7A1616;
+            /* Maroon accent border at top */
+        }
+
+        .master-footer .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* ================= GRID LAYOUT ================= */
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* ================= WIDGET TITLES ================= */
+        .footer-widget h3 {
+            color: #F8B500;
+            /* Academy Yellow */
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #7A1616;
+            /* Maroon underline */
+            border-radius: 5px;
+        }
+
+        /* ================= ABOUT & LOGO SECTION ================= */
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        /* Logo Image Style (Fix for the white box) */
+        .footer-logo-img {
+            max-height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Fallback Icon if Image is missing */
+        .footer-brand i {
+            font-size: 2.2rem;
+            color: #7A1616;
+        }
+
+        .footer-brand span {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .footer-about-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #a0aabf;
+        }
+
+        /* ================= SOCIAL ICONS ================= */
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-socials a:hover {
+            background-color: #F8B500;
+            color: #121212;
+            transform: translateY(-5px);
+            border-color: #F8B500;
+            box-shadow: 0 5px 15px rgba(248, 181, 0, 0.3);
+        }
+
+        /* ================= LINKS SECTION ================= */
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #a0aabf;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-links a::before {
+            content: '\f105';
+            /* FontAwesome right angle */
+            font-family: 'Font Awesome 5 Free', 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 8px;
+            color: #7A1616;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .footer-links a:hover {
+            color: #F8B500;
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ================= CONTACT SECTION ================= */
+        .footer-contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-contact-info i {
+            color: #F8B500;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        /* ================= BOTTOM BAR ================= */
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .footer-credit {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .dev-name {
+            color: #F8B500;
+            font-weight: 600;
+        }
+
+        .agency-name {
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* ================= SUPER MOBILE RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .footer-main-grid {
+                grid-template-columns: 1fr 1fr;
+                /* 2 columns for tablets */
+                row-gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .master-footer {
+                padding: 60px 0 20px;
+            }
+
+            .footer-main-grid {
+                grid-template-columns: 1fr;
+                /* 1 column for mobile */
+                text-align: center;
+                row-gap: 40px;
+            }
+
+            .footer-widget h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-brand {
+                justify-content: center;
+            }
+
+            .footer-socials {
+                justify-content: center;
+            }
+
+            .footer-contact-info li {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .footer-contact-info i {
+                margin-top: 0;
+                font-size: 1.5rem;
+            }
+
+            .footer-links a:hover {
+                transform: translateY(-3px);
+                /* Vertical lift instead of horizontal move on mobile */
+            }
+
+            .footer-links a::before {
+                display: none;
+                /* Hide arrows on mobile for clean look */
+            }
+        }
+    </style>
+
+    <footer class="master-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+
+                <!-- 1. Brand & About -->
+                <div class="footer-widget">
+                    <!-- LOGO AREA: Replace src with your actual logo path. If logo fails, the text "SELA" will still look premium -->
+                    <a href="index.html" class="footer-brand">
+                        <!-- <img src="logo.png" alt="SELA Logo" class="footer-logo-img"> -->
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SELA</span>
+                    </a>
+
+                    <p class="footer-about-text">
+                        The Superior English Learners Academy is your gateway to fluent communication and professional
+                        growth through expert-led coaching.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Quick Links -->
+                <div class="footer-widget">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#courses">Our Courses</a></li>
+                        <li><a href="#upcoming">Upcoming Batches</a></li>
+                        <li><a href="store.html">Academy Store</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Our Programs -->
+                <div class="footer-widget">
+                    <h3>Our Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses">Spoken English</a></li>
+                        <li><a href="#courses">IELTS Preparation</a></li>
+                        <li><a href="#courses">DIT / CIT</a></li>
+                        <li><a href="#courses">Graphic Design</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Contact Us -->
+                <div class="footer-widget">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>SELA Campus, Kohat Road, near Walid Masjid, Peshawar.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>0305-9000816</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@sela.edu.pk</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Credit -->
+            <div class="footer-bottom-bar">
+                <div class="footer-copy">
+                    &copy; 2026 The Superior English Learners Academy (SELA). All Rights Reserved.
+                </div>
+                <div class="footer-credit">
+                    Designed & Developed with <i class="fas fa-heart" style="color: #e74c3c;"></i> by<br>
+                    <span class="dev-name">Ali Khan Dev</span> | <span class="agency-name">MOVONIX SOLUTIONS</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const defaultCourses = [
+            { title: "Spoken English Masterclass", duration: "3 Months", price: "4500", desc: "Fluency aur confidence build karne ke liye hamara sabse popular course." },
+            { title: "IELTS Exam Preparation", duration: "2 Months", price: "6000", desc: "Expert strategies aur full-length mock tests ke saath apne desired band score hasil karein." },
+            { title: "Modern Grammar Foundation", duration: "1.5 Months", price: "3500", desc: "Writing aur speaking ki galtiyan khatam karne ke liye basic se advanced grammar." },
+            { title: "DIT (Diploma in IT)", duration: "1 Year", price: "12000", desc: "Comprehensive IT diploma covering Office Management, Web Basics, and Digital Marketing." },
+            { title: "CIT (Certificate in IT)", duration: "6 Months", price: "8000", desc: "Professional certificate in Information Technology for beginners seeking digital literacy." },
+            { title: "Graphic Design & UI/UX", duration: "4 Months", price: "9000", desc: "Professional design aesthetics aur modern UI/UX principles sikhein." }
+        ];
+
+        const API_PATH = '/api/courses';
+
+        async function initPage() {
+            const grid = document.getElementById('master-grid');
+            const select = document.getElementById('course-select');
+
+            try {
+                const res = await fetch(API_PATH);
+                if (!res.ok) throw new Error("API not accessible");
+                const adminCourses = await res.json();
+
+                const allCourses = [...adminCourses.reverse(), ...defaultCourses];
+                renderUI(allCourses, grid, select, adminCourses.length);
+
+            } catch (err) {
+                renderUI(defaultCourses, grid, select, 0);
+            }
+        }
+
+        function renderUI(data, grid, select, adminCount) {
+            grid.innerHTML = '';
+            select.innerHTML = '<option value="" disabled selected>Select a program...</option>';
+
+            data.forEach((item, index) => {
+                select.innerHTML += `<option value="${item.title}">${item.title}</option>`;
+
+                const description = item.desc || item.description || "A premium program offered by Superior Academy to boost your professional career and skills.";
+                const priceHTML = item.price ? `<div class="meta-item"><i class="fas fa-tag"></i> Rs. ${item.price}</div>` : '';
+                const durationHTML = item.duration ? `<div class="meta-item"><i class="far fa-clock"></i> ${item.duration}</div>` : '<div class="meta-item"><i class="far fa-clock"></i> Flexible</div>';
+                const badgeHTML = (index < adminCount) ? `<span class="admin-badge">New</span>` : '';
+
+                const card = document.createElement('div');
+                card.className = 'course-card';
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <h3>${item.title}</h3>
+                    <p>${description}</p>
+                    <div class="meta-box">
+                        ${durationHTML}
+                        ${priceHTML}
+                    </div>
+                    <button class="enroll-btn" onclick="preSelect('${item.title}')">Enroll Now <i class="fas fa-chevron-right"></i></button>
+                `;
+                grid.appendChild(card);
+
+                setTimeout(() => {
+                    card.classList.add('card-visible');
+                }, index * 150);
+            });
+        }
+
+        function preSelect(name) {
+            document.getElementById('course-select').value = name;
+            document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const form = document.getElementById("ajax-form");
+        const status = document.getElementById("status-box");
+        const btn = document.getElementById("btn-submit");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = 'Sending... <i class="fas fa-circle-notch fa-spin"></i>';
+
+            const payload = new FormData(form);
+            fetch(form.action, {
+                method: 'POST',
+                body: payload,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    status.innerHTML = "Success! Your application has been submitted.";
+                    status.className = "success";
+                    status.style.display = "block";
+                    form.reset();
+                } else {
+                    status.innerHTML = "Error! Something went wrong.";
+                    status.className = "error";
+                    status.style.display = "block";
+                }
+            }).catch(error => {
+                status.innerHTML = "Network Error! Please check your connection.";
+                status.className = "error";
+                status.style.display = "block";
+            }).finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = 'Submit Application <i class="fas fa-paper-plane"></i>';
+                window.scrollTo({ top: document.getElementById('admission').offsetTop - 50, behavior: 'smooth' });
+                setTimeout(() => { status.style.display = 'none'; }, 5000);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+
+</html>
